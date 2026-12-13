@@ -1,0 +1,74 @@
+name: monocurl
+base: core26
+version: '0.5.0'
+title: Monocurl
+icon: snap/gui/monocurl.png
+summary: Mathematical animation editor
+description: |
+  Create mathematical animations with Monocurl's scene editor and
+  live preview. The app includes LaTeX rendering and can export scenes
+  to images and MP4 from the editor or the command line.
+license: MIT
+grade: stable
+confinement: strict
+website: https://www.monocurl.com/
+source-code:
+  - https://github.com/monocurl/monocurl
+  - https://github.com/sidalit/monocurl-snap
+issues:
+  - https://github.com/monocurl/monocurl/issues
+  - https://github.com/sidalit/monocurl-snap/issues
+contact: https://github.com/sidalit/monocurl-snap/issues
+
+platforms:
+  amd64:
+
+apps:
+  monocurl:
+    command: bin/monocurl
+    extensions: [gnome]
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  monocurl:
+    plugin: rust
+    source: https://github.com/monocurl/monocurl.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: stable
+    build-environment:
+      - CARGO_BUILD_JOBS: $CRAFT_PARALLEL_BUILD_COUNT
+      - MONOCURL_VERSION: $SNAPCRAFT_PROJECT_VERSION
+      - MONOCURL_UPDATE_EXPLANATION: This installation is updated by snapd.
+    build-packages:
+      - build-essential
+      - libfontconfig1-dev
+      - libfreetype-dev
+      - libgraphite2-dev
+      - libicu-dev
+      - libpng-dev
+      - libssl-dev
+      - libvulkan-dev
+      - libwayland-dev
+      - libx11-dev
+      - libxcb1-dev
+      - libxcb-shape0-dev
+      - libxcb-xfixes0-dev
+      - libxkbcommon-dev
+      - libxkbcommon-x11-dev
+      - pkg-config
+    stage-packages:
+      - libxkbcommon-x11-0
+    override-build: |
+      cargo build --locked --release --package monocurl
+      install -Dm755 target/release/monocurl "$CRAFT_PART_INSTALL/bin/monocurl"
+      mkdir -p "$CRAFT_PART_INSTALL/assets"
+      cp -a assets/{default_scenes,font,img,std,tectonic} "$CRAFT_PART_INSTALL/assets/"
+      install -Dm644 LICENSE.md "$CRAFT_PART_INSTALL/usr/share/doc/monocurl/LICENSE"
+      install -Dm644 crates/libtess2/upstream/LICENSE.txt \
+        "$CRAFT_PART_INSTALL/usr/share/doc/monocurl/LICENSE.libtess2"
+      for license in "$CRAFT_PROJECT_DIR"/snap/local/LICENSE.*; do
+        install -Dm644 "$license" "$CRAFT_PART_INSTALL/usr/share/doc/monocurl/${license##*/}"
+      done
