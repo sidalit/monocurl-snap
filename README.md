@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architecture: amd64](https://img.shields.io/badge/Architecture-amd64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Monocurl](https://github.com/monocurl/monocurl), a mathematical animation editor with LaTeX rendering.
 
@@ -29,6 +29,10 @@ sudo snap install monocurl
 ```
 
 Open Monocurl from your app launcher. Use `monocurl --help` for command-line exports.
+
+## Configure
+
+There are no `snap set` options.
 
 ## Limitations
 
