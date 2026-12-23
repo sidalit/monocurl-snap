@@ -1,6 +1,6 @@
 name: monocurl
 base: core26
-version: '0.5.0'
+version: '0.5.1'
 title: Monocurl
 icon: snap/gui/monocurl.png
 summary: Mathematical animation editor
