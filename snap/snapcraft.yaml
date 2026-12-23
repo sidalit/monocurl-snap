@@ -5,9 +5,24 @@ title: Monocurl
 icon: snap/gui/monocurl.png
 summary: Mathematical animation editor
 description: |
-  Create mathematical animations with Monocurl's scene editor and
-  live preview. The app includes LaTeX rendering and can export scenes
-  to images and MP4 from the editor or the command line.
+  Monocurl creates mathematical animations with a scene editor and live
+  preview. It renders LaTeX and exports scenes to images and MP4 videos.
+
+  **Getting started**
+
+  Open Monocurl from your application menu. To export a scene from a terminal:
+
+     monocurl image scene.mcs
+     monocurl video scene.mcs
+
+  **Access**
+
+  Monocurl can open files in your home directory.
+
+  To also open files on USB drives and other removable media (/media, /mnt),
+  run:
+
+     sudo snap connect monocurl:removable-media
 license: MIT
 grade: stable
 confinement: strict
