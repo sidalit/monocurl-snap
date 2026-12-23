@@ -40,6 +40,7 @@ parts:
     rust-channel: stable
     build-environment:
       - CARGO_BUILD_JOBS: $CRAFT_PARALLEL_BUILD_COUNT
+      - CXXFLAGS: -std=c++17
       - MONOCURL_VERSION: $SNAPCRAFT_PROJECT_VERSION
       - MONOCURL_UPDATE_EXPLANATION: This installation is updated by snapd.
     build-packages:
