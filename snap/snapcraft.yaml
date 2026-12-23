@@ -1,6 +1,6 @@
 name: monocurl
 base: core26
-version: '0.5.0'
+version: '0.5.1'
 title: Monocurl
 icon: snap/gui/monocurl.png
 summary: Mathematical animation editor
@@ -55,6 +55,7 @@ parts:
     rust-channel: stable
     build-environment:
       - CARGO_BUILD_JOBS: $CRAFT_PARALLEL_BUILD_COUNT
+      - CFLAGS: -Wno-int-conversion
       - CXXFLAGS: -std=c++17
       - MONOCURL_VERSION: $SNAPCRAFT_PROJECT_VERSION
       - MONOCURL_UPDATE_EXPLANATION: This installation is updated by snapd.
